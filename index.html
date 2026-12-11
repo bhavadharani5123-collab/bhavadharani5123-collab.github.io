@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhavadharani R | C# / .NET &amp; BIM Automation Developer</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #263248;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --tag-bg: rgba(56, 189, 248, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.5px; color: #fff; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 84px 0 56px; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: var(--tag-bg); color: var(--accent);
+      font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(56,189,248,0.25);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.15; font-weight: 800; color: #fff;
+      margin-bottom: 14px;
+    }
+    .subtitle {
+      font-size: 1.25rem; color: var(--accent); font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      max-width: 760px; color: var(--muted); font-size: 1.05rem; margin-bottom: 28px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b1120;
+    }
+    .btn-secondary {
+      background: var(--surface-2); color: #fff; border: 1px solid var(--border);
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-title {
+      font-size: 1.65rem; font-weight: 700; color: #fff;
+      margin-bottom: 8px;
+    }
+    .section-desc { color: var(--muted); margin-bottom: 28px; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+    }
+    .card h3 { font-size: 1.02rem; color: #fff; margin-bottom: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 0.8rem; padding: 4px 10px; border-radius: 6px;
+      background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border);
+    }
+
+    /* Filter */
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .filter-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 0.88rem; font-weight: 600;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--tag-bg); color: var(--accent); border-color: var(--accent);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;
+    }
+    .project-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .project-card h3 { font-size: 1.1rem; color: #fff; margin-bottom: 8px; }
+    .project-card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
+    .project-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+      font-size: 0.88rem; font-weight: 600;
+    }
+
+    /* Timeline */
+    .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .timeline .meta { color: var(--accent); font-size: 0.86rem; font-weight: 600; margin-bottom: 4px; }
+    .timeline .org { color: var(--muted); font-size: 0.92rem; margin-bottom: 10px; }
+    .timeline ul { padding-left: 18px; color: #cbd5e1; font-size: 0.92rem; }
+    .timeline li { margin-bottom: 6px; }
+
+    /* Contact */
+    .contact-box {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.08), rgba(129,140,248,0.08));
+      border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+    }
+    footer {
+      text-align: center; padding: 32px 0; color: var(--muted); font-size: 0.86rem;
+      border-top: 1px solid var(--border); margin-top: 32px;
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">BHAVADHARANI <span>R</span></div>
+      <div class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="container hero">
+    <div class="badge">Available for BIM &amp; C#/.NET Automation Roles</div>
+    <h1>Bhavadharani R</h1>
+    <div class="subtitle">C# / .NET &amp; BIM Automation Developer (Revit API &amp; AutoCAD API)</div>
+    <p>
+      I build production-grade Autodesk Revit API, AutoCAD .NET API, and Dynamo automation tools for MEP and engineering workflows.
+      Experienced in multi-version Revit add-ins (2021–2027) across .NET Framework 4.8, .NET 8, and .NET 10 using WPF and MVVM architecture.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#projects">Explore 12 Projects</a>
+      <a class="btn btn-secondary" href="https://github.com/bhavadharani5123-collab" target="_blank" rel="noopener">GitHub Profile</a>
+      <a class="btn btn-secondary" href="mailto:bhavareshma@gmail.com">Email Me</a>
+    </div>
+  </header>
+
+  <section id="skills" class="container">
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-desc">Core languages, BIM/CAD APIs, libraries, and multi-version deployment tooling.</p>
+    <div class="skills-grid">
+      <div class="card">
+        <h3>Languages &amp; Frameworks</h3>
+        <div class="tags">
+          <span class="tag">C#</span><span class="tag">.NET Framework 4.8</span><span class="tag">.NET 8.0</span>
+          <span class="tag">.NET 10.0</span><span class="tag">WPF</span><span class="tag">XAML</span>
+          <span class="tag">Windows Forms</span><span class="tag">Dynamo</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>BIM &amp; CAD APIs</h3>
+        <div class="tags">
+          <span class="tag">Revit API (2021–2027)</span><span class="tag">AutoCAD .NET API (2021–2027)</span>
+          <span class="tag">Nice3point.Revit.Toolkit</span><span class="tag">Revit IUpdater</span>
+          <span class="tag">ExternalEvent</span><span class="tag">Extensible Storage</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Libraries &amp; Integrations</h3>
+        <div class="tags">
+          <span class="tag">CommunityToolkit.Mvvm</span><span class="tag">ClosedXML</span>
+          <span class="tag">Google.Apis.Sheets.v4</span><span class="tag">iTextSharp</span>
+          <span class="tag">MSTest</span><span class="tag">ILRepack</span><span class="tag">Inno Setup 6</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Architecture &amp; Tools</h3>
+        <div class="tags">
+          <span class="tag">MVVM</span><span class="tag">Visual Studio 2022–2026</span>
+          <span class="tag">MSBuild Multi-Targeting</span><span class="tag">Ribbon UI</span>
+          <span class="tag">Multi-Version .addin</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="container">
+    <h2 class="section-title">BIM &amp; CAD Projects</h2>
+    <p class="section-desc">12 custom engineering plugins and automation workflows built for Revit, AutoCAD, and Dynamo.</p>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All (12)</button>
+      <button class="filter-btn" data-filter="revit">Revit API</button>
+      <button class="filter-btn" data-filter="autocad">AutoCAD API</button>
+      <button class="filter-btn" data-filter="excel">Excel / Google Sheets</button>
+      <button class="filter-btn" data-filter="dynamo">Dynamo</button>
+    </div>
+
+    <div class="projects-grid">
+      <article class="project-card" data-tags="revit">
+        <div>
+          <h3>MEP Hangers</h3>
+          <p>Multi-version Revit add-in (2021–2027) automating support and multi-tier trapeze hanger placement for Pipes, Cable Trays, and Ducts with structural host detection and 3D clash alerts.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">Revit 2021–2027</span><span class="tag">.NET 4.8 / 8 / 10</span><span class="tag">WPF</span></div>
+        </div>
+        <div class="project-footer">
+          <span>MEP Automation</span>
+          <a href="https://github.com/bhavadharani5123-collab/Revit-MEP-Hangers" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-tags="revit excel">
+        <div>
+          <h3>SheetLink</h3>
+          <p>Bidirectional Revit ↔ Excel &amp; Google Sheets parameter synchronization add-in supporting categories, schedules, rooms, sheets, worksharing, multilingual Unicode, and an MSTest suite.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">ClosedXML</span><span class="tag">Google Sheets API</span><span class="tag">MSTest</span></div>
+        </div>
+        <div class="project-footer">
+          <span>Data Sync</span>
+          <a href="https://github.com/bhavadharani5123-collab/Revit-SheetLink" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-tags="revit excel">
+        <div>
+          <h3>SmartSchedule</h3>
+          <p>Excel-driven Revit schedule and table graphics automation add-in that creates, updates, and synchronizes schedules with batch processing, parameter mapping, and live preview.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">WPF</span><span class="tag">ClosedXML</span><span class="tag">CommunityToolkit.Mvvm</span></div>
+        </div>
+        <div class="project-footer">
+          <span>Schedule Automation</span>
+          <a href="https://github.com/bhavadharani5123-collab/Revit-SmartSchedule" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-tags="revit autocad">
+        <div>
+          <h3>Pro Sheets</h3>
+          <p>Batch sheet &amp; DWG export automation featuring custom filename templates, automatic paper size detection, view/sheet set creation, DWG validation, layout merging, and AutoCAD OLE binding.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">Revit &amp; AutoCAD APIs</span><span class="tag">.NET 4.8 / 8 / 10</span></div>
+        </div>
+        <div class="project-footer">
+          <span>Export Automation</span>
+          <a href="https://github.com/bhavadharani5123-collab/Revit-Pro-Sheets" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-tags="revit">
+        <div>
+          <h3>Sheet Viewer</h3>
+          <p>Revit sheet and view auditing tool that scans sheets, callouts, imports, and placement statuses, detects duplicate sheets/views via normalized naming, and performs safe ExternalEvent cleanup.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">WPF</span><span class="tag">CommunityToolkit.Mvvm</span><span class="tag">ILRepack</span></div>
+        </div>
+        <div class="project-footer">
+          <span>Model Auditing</span>
+          <a href="https://github.com/bhavadharani5123-collab/Revit-Sheet-Viewer" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-tags="revit">
+        <div>
+          <h3>Passkey Protector</h3>
+          <p>Element locking &amp; security add-in using Revit IUpdater, FailureProcessor, native unpin interception, PIN hashing, OTP authorization tokens, and Extensible Storage.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">IUpdater</span><span class="tag">Extensible Storage</span><span class="tag">WPF</span></div>
+        </div>
+        <div class="project-footer">
+          <span>Model Security</span>
+          <a href="https://github.com/bhavadharani5123-collab/Revit-Passkey-Protector" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-tags="revit">
+        <div>
+          <h3>Delete Duplicates</h3>
+          <p>MVVM-based Revit duplicate detection and cleanup add-in scanning elements by category, family, type, and location, highlighting pairs and executing safe transaction-validated deletion.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">Revit API</span><span class="tag">WPF</span><span class="tag">MVVM</span></div>
+        </div>
+        <div class="project-footer">
+          <span>Model QA</span>
+          <a href="https://github.com/bhavadharani5123-collab/Revit-Delete-Duplicates" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-tags="revit">
+        <div>
+          <h3>Tag &amp; Family Deletion</h3>
+          <p>Revit cleanup add-in to identify and remove unwanted tags, unused family types, and unnecessary family instances, improving BIM model organization and reducing manual maintenance.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">WPF</span><span class="tag">CommunityToolkit.Mvvm</span></div>
+        </div>
+        <div class="project-footer">
+          <span>Model Cleanup</span>
+          <a href="https://github.com/bhavadharani5123-collab/Revit-Family-Deletion" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-tags="revit">
+        <div>
+          <h3>Lines-to-Wires Converter</h3>
+          <p>Multi-version Revit electrical add-in (.NET 4.8 / .NET 8) converting 2D detail and model lines into connected Revit electrical wires using configurable line-style mappings.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">.NET 4.8 / 8</span><span class="tag">WPF</span><span class="tag">ILRepack</span></div>
+        </div>
+        <div class="project-footer">
+          <span>Electrical Automation</span>
+          <a href="https://github.com/bhavadharani5123-collab/Revit-Lines-to-Wires-Converter" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-tags="revit">
+        <div>
+          <h3>Magic Section (Revit 2025)</h3>
+          <p>WPF Revit 2025 (.NET 8) command generating oriented section views around selected elements while preserving Visibility/Graphics and linked model overrides on working-view replacement.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">.NET 8</span><span class="tag">Revit 2025</span><span class="tag">WPF</span></div>
+        </div>
+        <div class="project-footer">
+          <span>View Automation</span>
+          <a href="https://github.com/bhavadharani5123-collab/Revit-Magic-Section" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-tags="dynamo">
+        <div>
+          <h3>MEP Level Rehost</h3>
+          <p>Dynamo automation workflow for Revit MEP that rehosts MEP elements to new target levels while preserving their exact 3D spatial elevation and coordinates.</p>
+          <div class="tags"><span class="tag">Dynamo</span><span class="tag">Revit MEP</span></div>
+        </div>
+        <div class="project-footer">
+          <span>Dynamo Workflow</span>
+          <a href="https://github.com/bhavadharani5123-collab/Revit-MEP-Level-Rehost" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-tags="autocad">
+        <div>
+          <h3>CAD Quantity Automation</h3>
+          <p>AutoCAD .NET WPF plugin analyzing drawing entities to compute quantity takeoffs and generate formatted PDF reports with embedded preview using iTextSharp.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">AutoCAD .NET API</span><span class="tag">WPF</span><span class="tag">iTextSharp</span></div>
+        </div>
+        <div class="project-footer">
+          <span>AutoCAD Takeoffs</span>
+          <a href="https://github.com/bhavadharani5123-collab/CADQuantityAutomation" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" class="container">
+    <h2 class="section-title">Experience &amp; Education</h2>
+    <p class="section-desc">Professional background in BIM software R&amp;D and engineering.</p>
+    <div class="timeline">
+      <div class="card">
+        <div class="meta">Research &amp; Development · 1.6 Months</div>
+        <h3>BIM Software Developer / C# Revit API Developer</h3>
+        <div class="org">JSE Engineering Pvt Ltd — Ambattur, Chennai</div>
+        <ul>
+          <li>Architected and maintained internal Revit and AutoCAD plugins used across MEP engineering and BIM coordination workflows.</li>
+          <li>Developed 10+ custom Revit API add-ins using C# and .NET to automate BIM and MEP workflows, reduce repetitive manual modeling, and improve accuracy.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="meta">2021 – 2025</div>
+        <h3>B.E. Electronics and Communication Engineering</h3>
+        <div class="org">Anna University — Chennai</div>
+        <ul>
+          <li>Strong foundation in software engineering, problem-solving, and computational automation applied to AEC/BIM tooling.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container">
+    <div class="contact-box">
+      <div>
+        <h2 class="section-title" style="margin-bottom:6px;">Let's Connect</h2>
+        <p style="color:var(--muted);">
+          Collector Nagar, Chennai - 600 010 &nbsp;|&nbsp; +91 8778385285 &nbsp;|&nbsp;
+          <a href="mailto:bhavareshma@gmail.com">bhavareshma@gmail.com</a>
+        </p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:bhavareshma@gmail.com">Send Email</a>
+        <a class="btn btn-secondary" href="https://github.com/bhavadharani5123-collab" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 Bhavadharani R · C# / .NET &amp; BIM Automation Developer</div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          const tags = card.dataset.tags || '';
+          card.style.display = (filter === 'all' || tags.includes(filter)) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
